@@ -74,5 +74,32 @@ docker compose down
 <h2 style="color: beige; font-size: 14pt; text-align: center"> Running a Single Container From The Console using Docker Compose</h2>
 <p>While you can of course attempt to run each container independently using <code>docker run ...</code>, I recommend <b>using and modifying only the docker compose file </b>, this allows you to run either all docker containers changed, or run each container with their new definitions. </p>
 <p>The reason for this is that each container and the server require knowing a set of credentials, this is a test for credentials you of course would never write credentials in a docker file, that are required for connection to the server, so if you change these on the docker compose (both server and client), you will always have the data up to date and synchronized.</p>
-<p></p>
+<p>
+As such, I would suggest that you always run the starting of single containers using the following commands, which will take from the docker-compose configuration the parameters for the client and server.
+</p>
+
+```bash
+#Command to start the server
+docker compose up -d  server
+docker attach view-my-meetings-server
+
+#Command to start and attach to each individual client
+docker compose up -d  client-one
+docker attach view-my-meetings-client-one
+
+docker compose up -d client-two
+docket attach view-my-meetings-client-two
+
+docker compose up -d client-three
+docker attach view-my-meetings-client-three
+
+docker compose up -d client-four
+docker attach view-my-meetings-client-four
+
+docker compose up -d client-five 
+docker attach view-my-meetings-client-five 
+
+```
+
+<p>To stop the containers you create, you always need to use the docker compose down command, like we have done for the whole project initialization.</p>
 </blockquote>
